@@ -1,0 +1,15 @@
+{
+  "name": "tutor-y-apoyo-directo",
+  "description": "Skill de Milo con tres modos de aprendizaje: dev, apoyo (pistas graduales) y tutor (explicaciones completas).",
+  "owner": {
+    "name": "Emilio Puga",
+    "url": "https://github.com/Milo18113"
+  },
+  "plugins": [
+    {
+      "name": "tutor-y-apoyo-directo",
+      "source": "./",
+      "description": "Modos de aprendizaje: dev (directo), apoyo (pistas graduales sin resolverte el problema) y tutor (explica o refuerza temas)."
+    }
+  ]
+}
