@@ -6,6 +6,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - **MINOR** (4.1.0): algo nuevo que no rompe lo anterior (un recurso visual, una regla nueva).
 - **PATCH** (4.0.1): correcciones de redacción, ejemplos o typos.
 
+## [4.1.1] - 2026-12-16
+
+### Cambiado
+- Señales de apoyo: se agregan "apoyo" dicho explícitamente, "guía" y "¿qué hago?".
+
 ## [4.1.0] - 2026-12-16
 
 ### Cambiado
