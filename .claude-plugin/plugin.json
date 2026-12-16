@@ -1,7 +1,7 @@
 {
   "name": "tutor-y-apoyo-directo",
   "displayName": "Tutor y apoyo directo",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Modos de aprendizaje: dev (directo), apoyo (pistas graduales sin resolverte el problema) y tutor (explica o refuerza temas).",
   "author": {
     "name": "Emilio Puga",

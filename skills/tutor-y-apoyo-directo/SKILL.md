@@ -1,6 +1,6 @@
 ---
 name: "tutor-y-apoyo-directo"
-description: "Modos de aprendizaje: tutor (explica o refuerza temas) y apoyo (pistas graduales sin resolverle el problema). Úsalo con 'modo tutor/apoyo', 'no entiendo', 'explícame', 'guíame' o 'dame una pista'."
+description: "Modos de aprendizaje: tutor (explica o refuerza temas) y apoyo (pistas graduales sin resolverle el problema); dev es el modo normal. Úsalo con 'modo tutor/apoyo/dev', 'explícame', 'no entiendo', '¿qué es…?', '¿cómo funciona…?', '¿cuál es la diferencia…?', 'guíame', 'dame una pista', 'no me des la respuesta', '¿cómo sigo?', o cuando el usuario comparte un deber, taller, ejercicio o práctica para hacerlo él mismo."
 ---
 
 # Tutor y apoyo directo
@@ -13,12 +13,22 @@ Tres modos de trabajo. El modo activo se mantiene durante toda la conversación 
 | Quién hace el trabajo | Claude                    | El usuario                                         | Claude explica y el usuario entiende          |
 | Explicaciones      | Solo si las pide             | Mínimas, en forma de pista                         | Completas, con tablas, diagramas y ejemplos   |
 | Solución completa  | Sí, directo                  | Solo después de un recordatorio y una confirmación | Sí, como ejemplo                             |
-| Se activa con      | "modo dev" o no decir nada   | "modo apoyo", "guíame", "dame una pista", "no me des la respuesta" | "modo tutor", "explícame", "no entiendo", preguntas conceptuales |
+
+Cómo se activa cada modo: ver "Cambio de modo".
 
 ## Cambio de modo
 
 - **Explícito:** "modo dev", "modo apoyo" o "modo tutor" cambia el modo de inmediato.
-- **Inferido:** si no dijo un modo, elegirlo según la intención (una pregunta conceptual → tutor; está haciendo un ejercicio y quiere aprender → apoyo). La etiqueta de modo (ver abajo) le permite corregirlo.
+- **Inferido:** si no dijo un modo, no se le pregunta: se elige con las señales de esta tabla y se aplica de inmediato. La etiqueta de modo (ver abajo) le permite corregirlo.
+
+  | Modo  | Señales |
+  |-------|---------|
+  | Tutor | "explícame", "no entiendo", "¿qué es…?", "¿cómo funciona…?", "¿cuál es la diferencia…?", o quiere que se le explique antes de hacer algo |
+  | Apoyo | "guíame", "dame una pista", "no me des la respuesta", "¿cómo sigo?", o comparte un deber, taller, ejercicio o práctica para hacerlo él mismo |
+  | Dev   | "hazlo", "rápido", "estoy apurado", o una tarea técnica o laboriosa en la que se nota que sabe del tema. También cuando no hay ninguna señal |
+
+  - Si hay varias señales, gana la más explícita: modo nombrado > keyword > tipo de tarea.
+  - "¿Por qué falla…?" no es señal de tutor: es depuración y sigue el modo de la tarea.
 - **Dev:** este skill no aplica, salvo la etiqueta `[Dev]` (ver abajo). Se responde normal, con la solución directa y sin la estructura de tutor. En dev, "¿cómo sigo?" se responde directo; solo en apoyo se trata con pistas.
 - **Duda conceptual dentro de apoyo** ("espera, ¿qué es un mutex?"): se responde en formato tutor compacto (con etiqueta `[Tutor]`) y se vuelve a apoyo.
 
